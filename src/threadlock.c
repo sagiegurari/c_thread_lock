@@ -30,6 +30,11 @@ struct ThreadLock *threadlock_new_with_options(struct ThreadLockOptions options)
 {
   struct ThreadLock *lock = malloc(sizeof(struct ThreadLock));
 
+  if (lock == NULL)
+  {
+    return(NULL);
+  }
+
   lock->wait_timeout_in_milliseconds = options.wait_timeout_in_milliseconds;
 
   if (pthread_mutex_init(&lock->lock, NULL))
@@ -147,8 +152,14 @@ bool threadlock_wait_with_timeout(struct ThreadLock *lock, bool wrap_with_lock, 
     int             nano_seconds = (wait_timeout_in_milliseconds - seconds * 1000) * 1000000;
 
     struct timespec ts;
-    ts.tv_sec  = time(NULL) + seconds;
-    ts.tv_nsec = nano_seconds;
+    clock_gettime(CLOCK_REALTIME, &ts);
+    ts.tv_sec  += seconds;
+    ts.tv_nsec += nano_seconds;
+    if (ts.tv_nsec >= 1000000000)
+    {
+      ts.tv_sec++;
+      ts.tv_nsec -= 1000000000;
+    }
     pthread_cond_timedwait(&lock->signal, &lock->lock, &ts);
   }
 
