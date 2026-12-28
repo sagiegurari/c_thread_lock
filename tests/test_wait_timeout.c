@@ -3,7 +3,7 @@
 #include <time.h>
 
 
-static void test_impl()
+static void test_impl(void)
 {
   struct ThreadLockOptions options = threadlock_new_default_options();
 
@@ -20,7 +20,7 @@ static void test_impl()
 }
 
 
-int main()
+int main(void)
 {
   test_run(test_impl);
 }
