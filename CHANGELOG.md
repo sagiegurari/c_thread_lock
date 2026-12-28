@@ -2,7 +2,7 @@
 
 ### v0.1.2 (2026-12-28)
 
-* Pin cmake-modules to v0.5.2, require CMake 3.16
+* Require CMake 3.16
 * Update GitHub Actions (checkout v4, CodeQL v3)
 * Fix unchecked malloc, timed wait timeout calculation; add CodeQL workflow
 
