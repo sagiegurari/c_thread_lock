@@ -2,7 +2,7 @@
 #include "threadlock.h"
 
 
-static void test_impl()
+static void test_impl(void)
 {
   struct ThreadLock *lock = threadlock_new();
 

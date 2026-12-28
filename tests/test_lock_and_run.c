@@ -12,7 +12,7 @@ static void *_test_run(void *args)
 }
 
 
-static void test_impl()
+static void test_impl(void)
 {
   struct ThreadLock *lock = threadlock_new();
 
