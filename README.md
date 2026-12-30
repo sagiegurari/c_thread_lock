@@ -1,6 +1,6 @@
 # Thread Lock
 
-[![CI](https://github.com/sagiegurari/c_thread_lock/workflows/CI/badge.svg?branch=master)](https://github.com/sagiegurari/c_thread_lock/actions)
+[![CI](https://github.com/sagiegurari/c_thread_lock/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/sagiegurari/c_thread_lock/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/sagiegurari/c_thread_lock)](https://github.com/sagiegurari/c_thread_lock/releases)
 [![license](https://img.shields.io/github/license/sagiegurari/c_thread_lock)](https://github.com/sagiegurari/c_thread_lock/blob/master/LICENSE)
 
